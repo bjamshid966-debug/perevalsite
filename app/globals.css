@@ -1,0 +1,46 @@
+@import url("https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  background: #08121A;
+  color: #F1F5F4;
+  font-family: "Onest", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #E88E9C; color: #08121A; }
+:focus-visible { outline: 2px solid #BFE3E8; outline-offset: 3px; border-radius: 4px; }
+
+.container-x { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+.section { padding-block: clamp(4.5rem, 9vw, 8rem); }
+.h-display { font-family: "Unbounded", sans-serif; font-weight: 500; letter-spacing: -0.02em; line-height: 1.08; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: .55rem;
+  padding: .85rem 1.35rem; border-radius: 999px; font-weight: 600; font-size: .95rem;
+  transition: transform .2s, background .2s, color .2s, border-color .2s; cursor: pointer;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary { background: #BFE3E8; color: #08121A; }
+.btn-primary:hover { background: #F1F5F4; }
+.btn-ghost { border: 1px solid #27414F; color: #F1F5F4; }
+.btn-ghost:hover { border-color: #BFE3E8; color: #BFE3E8; }
+
+.field {
+  width: 100%; background: #0C1923; border: 1px solid #27414F; border-radius: 10px;
+  padding: .8rem .95rem; color: #F1F5F4; font-size: .95rem; transition: border-color .2s;
+}
+.field:hover { border-color: #3a5a6b; }
+.field:focus { border-color: #BFE3E8; outline: none; }
+.field[aria-invalid="true"] { border-color: #E88E9C; }
+
+input[type="range"] { accent-color: #BFE3E8; width: 100%; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
